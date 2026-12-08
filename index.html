@@ -21,11 +21,26 @@
         text-align: center;
         color: white;
         overflow: hidden;
-        /* 이미지 파일 없이 CSS 그라데이션만으로 만든 고급스러운 밤하늘+골드 조명 배경 */
-        background:
-          radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.25), transparent 40%),
-          radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.25), transparent 40%),
-          linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #090d16 100%);
+        /* 5초마다 영롱한 빛이 주기적으로 흐르는 애니메이션 */
+        background-size: 300% 300%;
+        animation: auroraFlow 5s ease-in-out infinite;
+        transition: background-image 1.5s ease;
+      }
+
+      /* 5초 주기 실시간 오로라 빛 흐름 애니메이션 */
+      @keyframes auroraFlow {
+        0% {
+          background-position: 0% 50%;
+          filter: hue-rotate(0deg) brightness(1);
+        }
+        50% {
+          background-position: 100% 50%;
+          filter: hue-rotate(45deg) brightness(1.1);
+        }
+        100% {
+          background-position: 0% 50%;
+          filter: hue-rotate(0deg) brightness(1);
+        }
       }
 
       /* 반투명 유리 카드 */
@@ -34,25 +49,23 @@
         max-width: 760px;
         padding: 50px 25px;
         border-radius: 30px;
-        background: rgba(255, 255, 255, 0.08);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
       }
 
       h1 {
         margin: 0 0 12px;
         font-size: 2.2rem;
-        background: linear-gradient(to right, #fde68a, #f59e0b);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
+        text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
       }
 
       .sub-text {
         margin: 0 0 35px;
         font-size: 1rem;
-        color: rgba(255, 255, 255, 0.75);
+        color: rgba(255, 255, 255, 0.85);
       }
 
       #lottoBtn {
@@ -60,17 +73,17 @@
         font-weight: bold;
         padding: 16px 40px;
         margin-bottom: 40px;
-        background: linear-gradient(135deg, #f59e0b, #d97706);
-        color: #111827;
+        background: linear-gradient(135deg, #ffffff, #f3f4f6);
+        color: #1f2937;
         border: none;
         border-radius: 50px;
         cursor: pointer;
-        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
         transition: transform 0.2s, box-shadow 0.2s;
       }
       #lottoBtn:hover {
         transform: translateY(-3px) scale(1.03);
-        box-shadow: 0 12px 30px rgba(245, 158, 11, 0.65);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
       }
       #lottoBtn:active {
         transform: translateY(0);
@@ -82,27 +95,52 @@
         justify-content: center;
         align-items: center;
         flex-wrap: wrap;
-        gap: 14px;
+        gap: 16px;
       }
 
-      /* 3D 입체 로또 구슬 */
+      /* 유리광택 + 중앙 흰색 뱃지 입체 로또 구슬 */
       .ball {
+        position: relative;
         display: inline-flex;
         justify-content: center;
         align-items: center;
-        font-size: 1.8rem;
+        font-size: 1.7rem;
         font-weight: 800;
-        color: white;
+        color: #111827;
         border-radius: 50%;
-        width: 86px;
-        height: 86px;
-        text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.45);
+        width: 88px;
+        height: 88px;
         box-shadow:
-          inset -8px -8px 16px rgba(0, 0, 0, 0.35),
-          inset 6px 6px 14px rgba(255, 255, 255, 0.5),
-          0 10px 20px rgba(0, 0, 0, 0.4);
+          inset -6px -6px 14px rgba(0, 0, 0, 0.35),
+          inset 6px 6px 14px rgba(255, 255, 255, 0.7),
+          0 10px 20px rgba(0, 0, 0, 0.3);
         animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
         opacity: 0;
+      }
+
+      /* 구슬 상단 반짝이는 빛 반사 효과 */
+      .ball::before {
+        content: "";
+        position: absolute;
+        top: 10%;
+        left: 18%;
+        width: 32%;
+        height: 18%;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.65);
+        transform: rotate(-25deg);
+      }
+
+      /* 구슬 중앙 흰색 숫자 원형 뱃지 */
+      .ball span {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.88);
+        box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
       }
 
       @keyframes popIn {
@@ -117,17 +155,21 @@
       }
 
       /* 번호 대역별 구슬 색상 */
-      .color-1 { background-color: #fbc400; } /* 1~10 */
-      .color-2 { background-color: #69c8f2; } /* 11~20 */
-      .color-3 { background-color: #ff7272; } /* 21~30 */
-      .color-4 { background-color: #aaaaaa; } /* 31~40 */
-      .color-5 { background-color: #b0d840; } /* 41~45 */
+      .color-1 { background: radial-gradient(circle at 30% 30%, #fde047, #eab308); } /* 1~10 */
+      .color-2 { background: radial-gradient(circle at 30% 30%, #7dd3fc, #0284c7); } /* 11~20 */
+      .color-3 { background: radial-gradient(circle at 30% 30%, #fca5a5, #dc2626); } /* 21~30 */
+      .color-4 { background: radial-gradient(circle at 30% 30%, #e5e7eb, #6b7280); } /* 31~40 */
+      .color-5 { background: radial-gradient(circle at 30% 30%, #86efac, #16a34a); } /* 41~45 */
 
       @media (max-width: 600px) {
         .ball {
-          width: 62px;
-          height: 62px;
-          font-size: 1.35rem;
+          width: 64px;
+          height: 64px;
+          font-size: 1.3rem;
+        }
+        .ball span {
+          width: 36px;
+          height: 36px;
         }
       }
     </style>
@@ -154,6 +196,26 @@
     </div>
 
     <script>
+      // 새로고침 및 5초마다 변경될 영롱한 오로라 배경 테마 목록
+      const bgThemes = [
+        "linear-gradient(125deg, #3b82f6, #8b5cf6, #ec4899, #f59e0b)", // 선셋 오로라
+        "linear-gradient(125deg, #06b6d4, #3b82f6, #6366f1, #a855f7)", // 딥 오션 미스틱
+        "linear-gradient(125deg, #10b981, #06b6d4, #3b82f6, #8b5cf6)", // 에메랄드 북극광
+        "linear-gradient(125deg, #f43f5e, #fb923c, #facc15, #4ade80)", // 레인보우 프리즘
+        "linear-gradient(125deg, #1e1b4b, #4c1d95, #831843, #be185d)", // 로열 벨벳 나이트
+      ];
+
+      let currentThemeIndex = Math.floor(Math.random() * bgThemes.length);
+
+      // 배경 테마 적용 함수 (새로고침 시 랜덤 시작 + 5초마다 다음 테마로 변경)
+      function changeBackground() {
+        document.body.style.backgroundImage = bgThemes[currentThemeIndex];
+        currentThemeIndex = (currentThemeIndex + 1) % bgThemes.length;
+      }
+
+      changeBackground(); // 페이지 열릴 때 즉시 실행
+      setInterval(changeBackground, 5000); // 5초(5000ms)마다 주기적으로 배경색 변경
+
       // 선언적함수 : 화면에 구슬 출력
       function print_lotto() {
         let box = document.querySelector("#box");
@@ -166,7 +228,7 @@
         box.innerHTML = "";
         for (let i = 0; i < numbers.length; i++) {
           let colorClass = "color-" + Math.ceil(numbers[i] / 10);
-          box.innerHTML += `<div class="ball ${colorClass}" style="animation-delay: ${i * 0.1}s">${numbers[i]}</div>`;
+          box.innerHTML += `<div class="ball ${colorClass}" style="animation-delay: ${i * 0.1}s"><span>${numbers[i]}</span></div>`;
         }
         console.log(numbers);
         // document.write(numbers);
