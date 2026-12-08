@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,71 +8,150 @@
 
     <title>로또번호추첨</title>
     <style>
-      body {
-        text-align: center;
-        font-family: sans-serif;
+      * {
+        box-sizing: border-box;
       }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif;
+        text-align: center;
+        color: white;
+        overflow: hidden;
+        /* 이미지 파일 없이 CSS 그라데이션만으로 만든 고급스러운 밤하늘+골드 조명 배경 */
+        background:
+          radial-gradient(circle at 20% 20%, rgba(251, 191, 36, 0.25), transparent 40%),
+          radial-gradient(circle at 80% 80%, rgba(59, 130, 246, 0.25), transparent 40%),
+          linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #090d16 100%);
+      }
+
+      /* 반투명 유리 카드 */
+      .container {
+        width: 90%;
+        max-width: 760px;
+        padding: 50px 25px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.08);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+      }
+
+      h1 {
+        margin: 0 0 12px;
+        font-size: 2.2rem;
+        background: linear-gradient(to right, #fde68a, #f59e0b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .sub-text {
+        margin: 0 0 35px;
+        font-size: 1rem;
+        color: rgba(255, 255, 255, 0.75);
+      }
+
       #lottoBtn {
         font-size: 1.2rem;
-        padding: 12px 28px;
-        margin: 40px 0;
-        background-color: #333;
-        color: white;
+        font-weight: bold;
+        padding: 16px 40px;
+        margin-bottom: 40px;
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        color: #111827;
         border: none;
-        border-radius: 30px;
+        border-radius: 50px;
         cursor: pointer;
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 8px 25px rgba(245, 158, 11, 0.45);
+        transition: transform 0.2s, box-shadow 0.2s;
       }
       #lottoBtn:hover {
-        background-color: #555;
+        transform: translateY(-3px) scale(1.03);
+        box-shadow: 0 12px 30px rgba(245, 158, 11, 0.65);
       }
+      #lottoBtn:active {
+        transform: translateY(0);
+      }
+
+      #box {
+        min-height: 110px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      /* 3D 입체 로또 구슬 */
       .ball {
-        display: inline-block;
-        font-size: 2rem;
-        font-weight: bold;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.8rem;
+        font-weight: 800;
         color: white;
-        margin: 10px 15px;
         border-radius: 50%;
-        text-align: center;
-        box-shadow: 5px 5px 15px #ccc;
-        width: 100px;
-        height: 100px;
-        line-height: 100px;
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.4);
+        width: 86px;
+        height: 86px;
+        text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.45);
+        box-shadow:
+          inset -8px -8px 16px rgba(0, 0, 0, 0.35),
+          inset 6px 6px 14px rgba(255, 255, 255, 0.5),
+          0 10px 20px rgba(0, 0, 0, 0.4);
+        animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        opacity: 0;
       }
+
+      @keyframes popIn {
+        0% {
+          opacity: 0;
+          transform: scale(0.2) rotate(-180deg);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) rotate(0deg);
+        }
+      }
+
       /* 번호 대역별 구슬 색상 */
-      .color-1 {
-        background-color: #fbc400;
-      } /* 1~10 */
-      .color-2 {
-        background-color: #69c8f2;
-      } /* 11~20 */
-      .color-3 {
-        background-color: #ff7272;
-      } /* 21~30 */
-      .color-4 {
-        background-color: #aaaaaa;
-      } /* 31~40 */
-      .color-5 {
-        background-color: #b0d840;
-      } /* 41~45 */
+      .color-1 { background-color: #fbc400; } /* 1~10 */
+      .color-2 { background-color: #69c8f2; } /* 11~20 */
+      .color-3 { background-color: #ff7272; } /* 21~30 */
+      .color-4 { background-color: #aaaaaa; } /* 31~40 */
+      .color-5 { background-color: #b0d840; } /* 41~45 */
+
+      @media (max-width: 600px) {
+        .ball {
+          width: 62px;
+          height: 62px;
+          font-size: 1.35rem;
+        }
+      }
     </style>
   </head>
   <body>
-    <!-- 버튼을 클릭하면 함수가 실행 -->
-    <!-- 버튼 : 로또번호 생성하기 -->
-    <!-- 함수 : print_lotto -->
-    <!-- 함수가 호출되었습니다. -->
-    <input
-      id="lottoBtn"
-      type="button"
-      value="로또번호 생성하기"
-      onclick="
-        //alert('버튼 클릭!');
-        //print_lotto()
-      "
-    />
-    <div id="box"></div>
+    <div class="container">
+      <h1>✨ 행운의 로또 추첨기 ✨</h1>
+      <p class="sub-text">버튼을 눌러 오늘의 당첨 번호 6개를 확인하세요!</p>
+
+      <!-- 버튼을 클릭하면 함수가 실행 -->
+      <!-- 버튼 : 로또번호 생성하기 -->
+      <!-- 함수 : print_lotto -->
+      <!-- 함수가 호출되었습니다. -->
+      <input
+        id="lottoBtn"
+        type="button"
+        value="로또번호 생성하기"
+        onclick="
+          //alert('버튼 클릭!');
+          //print_lotto()
+        "
+      />
+      <div id="box"></div>
+    </div>
 
     <script>
       // 선언적함수 : 화면에 구슬 출력
@@ -87,7 +166,7 @@
         box.innerHTML = "";
         for (let i = 0; i < numbers.length; i++) {
           let colorClass = "color-" + Math.ceil(numbers[i] / 10);
-          box.innerHTML += `<div class="ball ${colorClass}">${numbers[i]}</div>`;
+          box.innerHTML += `<div class="ball ${colorClass}" style="animation-delay: ${i * 0.1}s">${numbers[i]}</div>`;
         }
         console.log(numbers);
         // document.write(numbers);
